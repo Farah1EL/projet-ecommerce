@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier - Ma Boutique{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <h1 class="mb-4">Panier</h1>
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Produit</th>
+                                        <th>Prix</th>
+                                        <th>Quantite</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ligne in panier.lignesPanier %}
+                                    <tr>
+                                        <td>{{ ligne.libelle }}</td>
+                                        <td>${{ ligne.prix }}</td>
+                                        <td>{{ ligne.quantite }}</td>
+                                        <td class="fw-bold">${{ ligne.prix * ligne.quantite }}</td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">Votre panier est vide</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <a href="{{ path('app_produit') }}" class="btn btn-outline-primary">Continuer les achats</a>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Resume de la commande</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong class="text-success">${{ panier.calculerTotal() }}</strong>
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-success btn-lg">Valider la commande</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

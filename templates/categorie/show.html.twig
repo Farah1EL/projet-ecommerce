@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.nom }} - Ma Boutique{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_accueil') }}" class="text-decoration-none">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('app_categorie') }}" class="text-decoration-none">Categories</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ categorie.nom }}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="container my-4">
+        <div class="p-5 mb-4 bg-primary bg-gradient text-white rounded-3">
+            <div class="container-fluid py-3">
+                <h1 class="display-4 fw-bold">{{ categorie.nom }}</h1>
+                <span class="badge bg-light text-dark fs-6">{{ produits|length }} Produits Available</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for produit in produits %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ categorie.nom }}</span>
+                        <h5 class="card-title">{{ produit.libelle }}</h5>
+                        <p class="card-text fw-bold text-success">${{ produit.prixVente }}</p>
+                        <a href="{{ path('app_produit_details', {id: produit.id}) }}" class="btn btn-outline-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

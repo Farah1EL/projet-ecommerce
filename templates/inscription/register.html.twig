@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Creer un compte - Ma Boutique{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="card-title mb-4">Creer un compte</h2>
+
+                        {{ form_errors(formulaireInscription) }}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                {{ form_label(formulaireInscription.courriel) }}
+                                {{ form_widget(formulaireInscription.courriel, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(formulaireInscription.courriel) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(formulaireInscription.motDePasseClair.first) }}
+                                {{ form_widget(formulaireInscription.motDePasseClair.first, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(formulaireInscription.motDePasseClair.first) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(formulaireInscription.motDePasseClair.second) }}
+                                {{ form_widget(formulaireInscription.motDePasseClair.second, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(formulaireInscription.motDePasseClair.second) }}
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                {{ form_widget(formulaireInscription.accepterConditions) }}
+                                {{ form_label(formulaireInscription.accepterConditions) }}
+                                {{ form_errors(formulaireInscription.accepterConditions) }}
+                            </div>
+
+                            {{ form_rest(formulaireInscription) }}
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg">S inscrire</button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+                        <p class="text-center text-muted">Already have an account? <a href="{{ path('app_connexion') }}" class="text-decoration-none">Connexion</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

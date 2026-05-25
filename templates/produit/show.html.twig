@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.libelle }} - Ma Boutique{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="https://via.placeholder.com/500x400" class="img-fluid rounded" alt="{{ produit.libelle }}">
+            </div>
+            <div class="col-md-6">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ path('app_accueil') }}" class="text-decoration-none">Accueil</a></li>
+                        <li class="breadcrumb-item"><a href="{{ path('app_produit') }}" class="text-decoration-none">Produits</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ produit.libelle }}</li>
+                    </ol>
+                </nav>
+
+                <span class="badge bg-primary mb-3">{{ produit.categorie.nom }}</span>
+                <h1 class="mb-3">{{ produit.libelle }}</h1>
+                <h3 class="text-success mb-4">${{ produit.prixVente }}</h3>
+
+                <form action="{{ path('app_panier_ajouter', {id: produit.id}) }}" method="POST">
+                    <div class="mb-3">
+                        <label for="quantite" class="form-label">Quantite</label>
+                        <input type="number" class="form-control" id="quantite" name="quantite" value="1" min="1" max="10" style="max-width: 100px;">
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <button type="submit" class="btn btn-primary btn-lg">Add to Panier</button>
+                        <a href="{{ path('app_produit') }}" class="btn btn-outline-secondary btn-lg">Continuer les achats</a>
+                    </div>
+                </form>
+
+                <div class="mt-4 pt-4 border-top">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><strong>Availability:</strong> <span class="text-success">In Stock</span></li>
+                        <li class="mb-2"><strong>Categorie:</strong> {{ produit.categorie.nom }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
